@@ -70,7 +70,7 @@ h2{ color:#ff7a00 !important; margin-top:0; font-size:28px; text-align:center; }
 <div id="page-accueil">
   <div class="card taux">
     <div><span data-fr="TAUX DU JOUR" data-en="TODAY'S RATE">TAUX DU JOUR</span></div>
-    <span>🇬🇭 Ghana -> Togo : 1 GHS = 45 F</span>
+    <span>🇬🇭 Ghana -> Togo : 1 GHS = 47 F</span>
     <span>🇹🇬 Togo -> Ghana : 1 GHS = 54 F</span>
     <p><span data-fr="Ghana -> Togo : Frais MTN à ajouter" data-en="Ghana -> Togo : MTN fee to add">Ghana -> Togo : Frais MTN à ajouter</span><br><span data-fr="Togo -> Ghana : Sans frais" data-en="Togo -> Ghana : No fee">Togo -> Ghana : Sans frais</span><br><br><b style="color:#ff7a00"><span data-fr="NOUVEAU : Tu choisis avec ou sans frais de retrait !" data-en="NEW: You choose with or without withdrawal fee!">NOUVEAU : Tu choisis avec ou sans frais de retrait !</span></b><br><span data-fr="La personne peut recevoir tout en main, sans rien payer chez l'agent." data-en="The person can receive everything in hand, paying nothing to the agent.">La personne peut recevoir tout en main, sans rien payer chez l'agent.</span></p>
   </div>
@@ -107,7 +107,7 @@ h2{ color:#ff7a00 !important; margin-top:0; font-size:28px; text-align:center; }
 <div id="page-gh-to-tg" style="display:none">
   <div class="card">
     <h2>🇬🇭 Ghana -> Togo 🇹🇬</h2>
-    <p style="text-align:center; color:#bbb;"><span data-fr="1 GHS = 45 F - Frais MTN à ajouter" data-en="1 GHS = 45 F - MTN fee to add">1 GHS = 45 F - Frais MTN à ajouter</span></p>
+    <p style="text-align:center; color:#bbb;"><span data-fr="1 GHS = 47 F - Frais MTN à ajouter" data-en="1 GHS = 47 F - MTN fee to add">1 GHS = 47 F - Frais MTN à ajouter</span></p>
     <label><span data-fr="Tu veux que la personne reçoive au Togo (F CFA) :" data-en="You want the person to receive in Togo (F CFA) :">Tu veux que la personne reçoive au Togo (F CFA) :</span></label>
     <input type="number" id="cfaWant" value="45000" oninput="calcul()">
     <div class="quick"><button type="button" onclick="setCFAWant(22500)">22 500</button><button type="button" onclick="setCFAWant(45000)">45 000</button><button type="button" onclick="setCFAWant(90000)">90 000</button><button type="button" onclick="setCFAWant(225000)">225 000</button></div>
@@ -213,9 +213,9 @@ function getRetraitTogo(cfa){ if(cfa<=500) return 50; if(cfa<=1000) return 75; i
 function getRetraitGhana(ghs){ if(ghs<=50) return 0.5; if(ghs<=2000) return Math.ceil(ghs*0.01); return 20; }
 function calcul(){
   let cfaWant = parseFloat(document.getElementById('cfaWant').value) || 0;
-  let baseSans = Math.ceil(cfaWant / 45); let feeSans = getFeeGHS(baseSans); let totalSans = baseSans + feeSans;
+  let baseSans = Math.ceil(cfaWant / 47); let feeSans = getFeeGHS(baseSans); let totalSans = baseSans + feeSans;
   let retrait = getRetraitTogo(cfaWant);
-  let baseAvec = Math.ceil((cfaWant + retrait) / 45); let feeAvec = getFeeGHS(baseAvec); let totalAvec = baseAvec + feeAvec;
+  let baseAvec = Math.ceil((cfaWant + retrait) / 47); let feeAvec = getFeeGHS(baseAvec); let totalAvec = baseAvec + feeAvec;
   document.getElementById('paySansGT').innerText = totalSans.toLocaleString('fr-FR') + ' GHS';
   document.getElementById('retraitSansGT').innerText = retrait.toLocaleString('fr-FR') + ' F';
   document.getElementById('mainSansGT').innerText = Math.max(0, cfaWant - retrait).toLocaleString('fr-FR') + ' F';
@@ -244,7 +244,7 @@ function calcul2(){
   document.getElementById('wa2Avec').href = "https://wa.me/233553487541?text=" + encodeURIComponent(msgAvec);
 }
 function partager(){
-  let text = currentLang==='fr' ? "Fok Exchange - Ghana Togo Rapide ! Tu mets ce que tu veux recevoir, on te dit ce que tu dois payer. En 10 min à 1h max. Ghana -> Togo 1 GHS = 45 F, Togo -> Ghana 1 GHS = 54 F. NOUVEAU : avec ou sans frais de retrait ! FR / EN. WhatsApp : +233 55 348 75 41" : "Fok Exchange - Ghana Togo Fast! Enter what you want to receive, we tell you what to pay. In 10 min to 1h max. Ghana -> Togo 1 GHS = 45 F, Togo -> Ghana 1 GHS = 54 F. NEW: with or without withdrawal fee! FR / EN. WhatsApp: +233 55 348 75 41";
+  let text = currentLang==='fr' ? "Fok Exchange - Ghana Togo Rapide ! Tu mets ce que tu veux recevoir, on te dit ce que tu dois payer. En 10 min à 1h max. Ghana -> Togo 1 GHS = 47 F, Togo -> Ghana 1 GHS = 54 F. NOUVEAU : avec ou sans frais de retrait ! FR / EN. WhatsApp : +233 55 348 75 41" : "Fok Exchange - Ghana Togo Fast! Enter what you want to receive, we tell you what to pay. In 10 min to 1h max. Ghana -> Togo 1 GHS = 47 F, Togo -> Ghana 1 GHS = 54 F. NEW: with or without withdrawal fee! FR / EN. WhatsApp: +233 55 348 75 41";
   if(navigator.share){ navigator.share({title:'Fok Exchange', text:text, url: window.location.href}); } else { let url = "https://wa.me/?text=" + encodeURIComponent(text + " " + window.location.href); window.open(url, '_blank'); }
 }
 updateStatut(); calcul(); calcul2();
