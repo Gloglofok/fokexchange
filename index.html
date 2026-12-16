@@ -1,0 +1,253 @@
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fok Exchange - Ghana Togo</title>
+<style>
+* { box-sizing: border-box; }
+html, body { background: #000 !important; color: #fff !important; margin:0; font-family:Arial,sans-serif; font-size:20px; }
+.header{ background:#000 !important; text-align:center; padding:30px 15px; border-bottom:6px solid #ff7a00 !important; }
+.header h1{ margin:0; font-size:44px; color:#ff7a00 !important; }
+.header h1 span{ color:white !important; }
+.header p{ color:#ddd !important; font-size:22px; }
+.lang{ display:flex; justify-content:center; gap:10px; margin-top:14px; }
+.lang button{ padding:10px 22px; border-radius:25px; font-weight:bold; font-size:19px; cursor:pointer; border:2px solid #ff7a00; background:#111; color:#fff; }
+.lang button.active{ background:#ff7a00 !important; color:#000 !important; }
+.statut{ display:inline-block; padding:10px 18px; border-radius:25px; font-weight:bold; font-size:20px; margin-top:12px; }
+.statut.ouvert{ background:#16a34a !important; color:white !important; }
+.statut.ferme{ background:#dc2626 !important; color:white !important; }
+.card{ background:#1c1c1c !important; margin:18px; border-radius:18px; padding:24px; border:1px solid #444 !important; color:white !important; }
+.taux{ text-align:center; }
+.taux div{ font-size:22px; }
+.taux span{ font-size:28px; font-weight:bold; color:#ff7a00 !important; display:block; margin:10px 0; line-height:1.4; }
+.taux p{ color:#bbb !important; font-size:20px; }
+label{ font-weight:bold; color:#fff !important; font-size:22px; }
+input{ width:100%; padding:18px; margin:12px 0; border:3px solid #ff7a00 !important; border-radius:12px; font-size:24px; font-weight:bold; background:#000 !important; color:white !important; }
+.quick{ display:flex; gap:10px; flex-wrap:wrap; margin:8px 0 14px; }
+.quick button{ flex:1; padding:14px 5px; background:#111 !important; color:#ff7a00 !important; border:2px solid #ff7a00 !important; border-radius:25px; font-weight:bold; cursor:pointer; font-size:20px; }
+.btn{ display:block; background:#ff7a00 !important; color:black !important; text-align:center; padding:20px; border-radius:14px; text-decoration:none; font-weight:bold; font-size:22px; margin:18px 0 5px; cursor:pointer; border:none; width:100%; }
+.btn-white{ display:block; background:white !important; color:black !important; text-align:center; padding:18px; border-radius:14px; font-weight:bold; font-size:20px; margin:10px 0; cursor:pointer; border:none; width:100%; }
+.btn-back{ display:block; background:transparent !important; color:#ff7a00 !important; text-align:center; padding:12px; border:2px solid #ff7a00 !important; border-radius:14px; font-weight:bold; font-size:20px; margin:10px 0; cursor:pointer; width:100%; }
+.btn-call{ display:block; background:#16a34a !important; color:white !important; text-align:center; padding:18px; border-radius:14px; text-decoration:none; font-weight:bold; font-size:21px; margin:10px 0; }
+.footer{ background:#000 !important; color:white !important; text-align:center; padding:24px; font-size:20px; border-top:4px solid #ff7a00 !important; line-height:1.6; }
+h2{ color:#ff7a00 !important; margin-top:0; font-size:28px; text-align:center; }
+.big-choice{ font-size:26px !important; padding:28px 15px !important; }
+.merci-emoji{ font-size:80px; text-align:center; }
+.merci-text{ text-align:center; font-size:24px; line-height:1.5; }
+.frais-box{ background:#000 !important; border:1px solid #444 !important; border-radius:12px; padding:16px; margin-top:14px; font-size:19px; }
+.frais-box summary{ cursor:pointer; font-weight:bold; color:#ff7a00 !important; font-size:21px; }
+.frais-box table{ width:100%; border-collapse:collapse; margin-top:12px; font-size:19px; }
+.frais-box th, .frais-box td{ border:1px solid #444 !important; padding:10px; text-align:center; }
+.frais-box th{ background:#111 !important; color:#ff7a00 !important; }
+.note{ font-size:19px; color:#bbb !important; text-align:center; margin-top:8px; }
+.avis{ background:#000 !important; border:1px solid #444 !important; border-radius:12px; padding:16px; margin:12px 0; text-align:left; font-size:20px; line-height:1.5; }
+.avis b{ color:#ff7a00 !important; }
+.faq-item{ background:#000 !important; border:1px solid #444 !important; border-radius:12px; padding:14px 16px; margin:10px 0; font-size:20px; }
+.faq-item summary{ cursor:pointer; font-weight:bold; color:white !important; }
+.faq-item p{ color:#bbb !important; margin:10px 0 0; }
+.opt{ background:#000 !important; border:2px solid #444 !important; border-radius:14px; padding:18px; margin-top:14px; }
+.opt.hot{ border-color:#ff7a00 !important; }
+.opt.green{ border-color:#22c55e !important; }
+.opt h3{ color:#22c55e !important; margin:0 0 10px; font-size:22px; text-align:center; }
+.opt.hot h3{ color:#ff7a00 !important; }
+.opt .line{ display:flex; justify-content:space-between; gap:10px; padding:7px 0; border-bottom:1px dashed #444; font-size:19px; text-align:left; }
+.opt .line:last-child{ border:0; }
+.badge{ display:inline-block; background:#ff7a00; color:#000; font-size:16px; font-weight:bold; padding:5px 12px; border-radius:20px; margin-bottom:8px; }
+.opt.green .badge{ background:#22c55e !important; color:white !important; }
+.opt.green .btn{ background:#22c55e !important; color:white !important; }
+</style>
+</head>
+<body style="background:#000 !important;">
+<div class="header">
+  <h1>FOK <span>EXCHANGE</span> 😊</h1>
+  <p><span data-fr="Ghana - Togo Rapide - 2 Sens" data-en="Ghana - Togo Fast - 2 Ways">Ghana - Togo Rapide - 2 Sens</span></p>
+  <div class="lang">
+    <button type="button" id="btnFR" class="active" onclick="setLang('fr')">🇫🇷 FR</button>
+    <button type="button" id="btnEN" onclick="setLang('en')">🇬🇧 EN</button>
+  </div>
+  <div id="statut" class="statut ouvert">🟢 Ouvert maintenant - On répond vite</div>
+</div>
+<div id="page-accueil">
+  <div class="card taux">
+    <div><span data-fr="TAUX DU JOUR" data-en="TODAY'S RATE">TAUX DU JOUR</span></div>
+    <span>🇬🇭 Ghana -> Togo : 1 GHS = 45 F</span>
+    <span>🇹🇬 Togo -> Ghana : 1 GHS = 54 F</span>
+    <p><span data-fr="Ghana -> Togo : Frais MTN à ajouter" data-en="Ghana -> Togo : MTN fee to add">Ghana -> Togo : Frais MTN à ajouter</span><br><span data-fr="Togo -> Ghana : Sans frais" data-en="Togo -> Ghana : No fee">Togo -> Ghana : Sans frais</span><br><br><b style="color:#ff7a00"><span data-fr="NOUVEAU : Tu choisis avec ou sans frais de retrait !" data-en="NEW: You choose with or without withdrawal fee!">NOUVEAU : Tu choisis avec ou sans frais de retrait !</span></b><br><span data-fr="La personne peut recevoir tout en main, sans rien payer chez l'agent." data-en="The person can receive everything in hand, paying nothing to the agent.">La personne peut recevoir tout en main, sans rien payer chez l'agent.</span></p>
+  </div>
+  <div class="card" style="text-align:center">
+    <h2><span data-fr="👋 Bienvenue 😊" data-en="👋 Welcome 😊">👋 Bienvenue 😊</span></h2>
+    <p style="font-size:22px;"><span data-fr="Que veux-tu faire aujourd'hui ?" data-en="What do you want to do today?">Que veux-tu faire aujourd'hui ?</span></p>
+    <button type="button" class="btn big-choice" onclick="aller('gh-to-tg')"><span data-fr="🇹🇬 Je veux envoyer vers le TOGO" data-en="🇹🇬 I want to send to TOGO">🇹🇬 Je veux envoyer vers le TOGO</span></button>
+    <button type="button" class="btn big-choice" onclick="aller('tg-to-gh')"><span data-fr="🇬🇭 Je veux envoyer vers le GHANA" data-en="🇬🇭 I want to send to GHANA">🇬🇭 Je veux envoyer vers le GHANA</span></button>
+    <p style="color:#bbb; font-size:19px;"><span data-fr="Tu mets ce que tu veux que la personne reçoive, on te dit ce que tu dois payer. C'est fini en 10 min à 1h max." data-en="Enter what you want the person to receive, we tell you what to pay. Done in 10 min to 1h max.">Tu mets ce que tu veux que la personne reçoive, on te dit ce que tu dois payer. C'est fini en 10 min à 1h max.</span></p>
+    <a class="btn-call" href="tel:+233553487541"><span data-fr="📞 Appeler Fok directement" data-en="📞 Call Fok directly">📞 Appeler Fok directement</span></a>
+  </div>
+  <div class="card">
+    <h2><span data-fr="⭐ Ils nous font confiance" data-en="⭐ They trust us">⭐ Ils nous font confiance</span></h2>
+    <div class="avis"><span data-fr="J'envoie toujours avec Fok Exchange. Rapide, honnête, jamais de problème. Je confirme à 100%." data-en="I always send with Fok Exchange. Fast, honest, never a problem. I confirm 100%.">J'envoie toujours avec Fok Exchange. Rapide, honnête, jamais de problème. Je confirme à 100%.</span><br><b>⭐⭐⭐⭐⭐ - Kossi Pascal Negue</b></div>
+    <div class="avis"><span data-fr="J'ai envoyé à ma mère à Lomé, en moins d'1h elle avait déjà l'argent. Merci Fok !" data-en="I sent to my mother in Lomé, in less than 1h she already had the money. Thank you Fok!">J'ai envoyé à ma mère à Lomé, en moins d'1h elle avait déjà l'argent. Merci Fok !</span><br><b>⭐⭐⭐⭐⭐ - <span data-fr="Client à Accra" data-en="Customer in Accra">Client à Accra</span></b></div>
+    <div class="avis"><span data-fr="Clair, rapide, pas de frais cachés. C'est devenu mon seul moyen d'envoyer au Togo." data-en="Clear, fast, no hidden fees. It has become my only way to send to Togo.">Clair, rapide, pas de frais cachés. C'est devenu mon seul moyen d'envoyer au Togo.</span><br><b>⭐⭐⭐⭐⭐ - <span data-fr="Cliente à Lomé" data-en="Customer in Lomé">Cliente à Lomé</span></b></div>
+    <a class="btn-call" href="https://wa.me/233553487541?text=Bonjour%20Fok%20Exchange%2C%20voici%20mon%20avis%20%3A%20%E2%AD%90%E2%AD%90%E2%AD%90%E2%AD%90%E2%AD%90%20-%20%5Bmon%20nom%5D%20-%20%5Bmon%20avis%5D"><span data-fr="⭐ Laisser un avis sur WhatsApp" data-en="⭐ Leave a review on WhatsApp">⭐ Laisser un avis sur WhatsApp</span></a>
+    <p class="note"><span data-fr="Ton avis nous aide beaucoup, merci !" data-en="Your review helps us a lot, thank you!">Ton avis nous aide beaucoup, merci !</span></p>
+  </div>
+  <div class="card">
+    <h2><span data-fr="❓ Questions fréquentes" data-en="❓ Frequently asked questions">❓ Questions fréquentes</span></h2>
+    <details class="faq-item"><summary><span data-fr="Combien de temps ça prend ?" data-en="How long does it take?">Combien de temps ça prend ?</span></summary><p><span data-fr="En général 10 minutes, et 1h maximum. On te confirme sur WhatsApp dès que c'est fait." data-en="Usually 10 minutes, max 1 hour. We confirm on WhatsApp as soon as it's done.">En général 10 minutes, et 1h maximum. On te confirme sur WhatsApp dès que c'est fait.</span></p></details>
+    <details class="faq-item"><summary><span data-fr="Je paie comment ?" data-en="How do I pay?">Je paie comment ?</span></summary><p><span data-fr="Tu paies par MTN MoMo au Ghana, ou par Mixx by Yas / Flooz au Togo. On te donne le numéro sur WhatsApp." data-en="You pay by MTN MoMo in Ghana, or by Mixx by Yas / Flooz in Togo. We give you the number on WhatsApp.">Tu paies par MTN MoMo au Ghana, ou par Mixx by Yas / Flooz au Togo. On te donne le numéro sur WhatsApp.</span></p></details>
+    <details class="faq-item"><summary><span data-fr="C'est quoi avec ou sans frais de retrait ?" data-en="What is with or without withdrawal fee?">C'est quoi avec ou sans frais de retrait ?</span></summary><p><span data-fr="Sans retrait : Tu paies moins, mais la personne paie son retrait chez l'agent. Avec retrait : Tu paies le retrait à sa place, elle reçoit tout en main, elle ne paie rien." data-en="Without fee: You pay less, but the person pays their withdrawal at the agent. With fee: You pay the withdrawal for them, they receive everything in hand, they pay nothing.">Sans retrait : Tu paies moins, mais la personne paie son retrait chez l'agent. Avec retrait : Tu paies le retrait à sa place, elle reçoit tout en main, elle ne paie rien.</span></p></details>
+    <details class="faq-item"><summary><span data-fr="C'est ouvert quand ?" data-en="When is it open?">C'est ouvert quand ?</span></summary><p><span data-fr="Tous les jours, 7h à 22h. Si tu envoies la nuit, on te répond à 7h." data-en="Every day, 7am to 10pm. If you send at night, we reply at 7am.">Tous les jours, 7h à 22h. Si tu envoies la nuit, on te répond à 7h.</span></p></details>
+    <details class="faq-item"><summary><span data-fr="Comment je suis sûr que c'est sérieux ?" data-en="How do I know it's trustworthy?">Comment je suis sûr que c'est sérieux ?</span></summary><p><span data-fr="Tu calcules toi-même sur le site, tu envoies ta demande sur WhatsApp, et on te confirme avant et après l'envoi. Service disponible tous les jours de 7h à 22h." data-en="You calculate yourself on the site, you send your request on WhatsApp, and we confirm before and after the transfer. Service available every day from 7am to 10pm.">Tu calcules toi-même sur le site, tu envoies ta demande sur WhatsApp, et on te confirme avant et après l'envoi. Service disponible tous les jours de 7h à 22h.</span></p></details>
+  </div>
+  <div class="card" style="text-align:center">
+    <h2><span data-fr="Tu aimes Fok Exchange ?" data-en="Do you like Fok Exchange?">Tu aimes Fok Exchange ?</span></h2>
+    <button type="button" class="btn-white" onclick="partager()"><span data-fr="🔗 Partager Fok Exchange" data-en="🔗 Share Fok Exchange">🔗 Partager Fok Exchange</span></button>
+    <a class="btn-call" href="tel:+233553487541"><span data-fr="📞 Appeler Fok" data-en="📞 Call Fok">📞 Appeler Fok</span></a>
+  </div>
+</div>
+<div id="page-gh-to-tg" style="display:none">
+  <div class="card">
+    <h2>🇬🇭 Ghana -> Togo 🇹🇬</h2>
+    <p style="text-align:center; color:#bbb;"><span data-fr="1 GHS = 45 F - Frais MTN à ajouter" data-en="1 GHS = 45 F - MTN fee to add">1 GHS = 45 F - Frais MTN à ajouter</span></p>
+    <label><span data-fr="Tu veux que la personne reçoive au Togo (F CFA) :" data-en="You want the person to receive in Togo (F CFA) :">Tu veux que la personne reçoive au Togo (F CFA) :</span></label>
+    <input type="number" id="cfaWant" value="45000" oninput="calcul()">
+    <div class="quick"><button type="button" onclick="setCFAWant(22500)">22 500</button><button type="button" onclick="setCFAWant(45000)">45 000</button><button type="button" onclick="setCFAWant(90000)">90 000</button><button type="button" onclick="setCFAWant(225000)">225 000</button></div>
+    <div class="opt green">
+      <h3><span data-fr="Option 1 : SANS frais de retrait" data-en="Option 1: WITHOUT withdrawal fee">Option 1 : SANS frais de retrait</span></h3>
+      <div style="text-align:center"><span class="badge"><span data-fr="MOINS CHER POUR TOI" data-en="CHEAPER FOR YOU">MOINS CHER POUR TOI</span></span></div>
+      <div class="line"><span><span data-fr="Tu paies :" data-en="You pay:">Tu paies :</span></span><b id="paySansGT" style="color:#22c55e">1 003 GHS</b></div>
+      <div class="line"><span><span data-fr="La personne paie au retrait :" data-en="Person pays on withdrawal:">La personne paie au retrait :</span></span><b id="retraitSansGT">600 F</b></div>
+      <div class="line"><span><span data-fr="La personne aura en main :" data-en="Person will have in hand:">La personne aura en main :</span></span><b id="mainSansGT">44 400 F</b></div>
+      <a class="btn" id="wa1Sans" href="https://wa.me/233553487541"><span data-fr="✅ Commander SANS retrait → WhatsApp" data-en="✅ Order WITHOUT fee → WhatsApp">✅ Commander SANS retrait → WhatsApp</span></a>
+    </div>
+    <div class="opt hot">
+      <h3><span data-fr="Option 2 : AVEC frais de retrait inclus ⭐" data-en="Option 2: WITH withdrawal fee included ⭐">Option 2 : AVEC frais de retrait inclus ⭐</span></h3>
+      <div style="text-align:center"><span class="badge"><span data-fr="RECOMMANDÉ - ELLE NE PAIE RIEN" data-en="RECOMMENDED - THEY PAY NOTHING">RECOMMANDÉ - ELLE NE PAIE RIEN</span></span></div>
+      <div class="line"><span><span data-fr="Tu paies :" data-en="You pay:">Tu paies :</span></span><b id="payAvecGT" style="color:#ff7a00">1 017 GHS</b></div>
+      <div class="line"><span><span data-fr="La personne paie au retrait :" data-en="Person pays on withdrawal:">La personne paie au retrait :</span></span><b><span data-fr="0 F - Rien !" data-en="0 F - Nothing!">0 F - Rien !</span></b></div>
+      <div class="line"><span><span data-fr="La personne aura en main :" data-en="Person will have in hand:">La personne aura en main :</span></span><b id="mainAvecGT">45 000 F</b></div>
+      <a class="btn" id="wa1Avec" href="https://wa.me/233553487541"><span data-fr="✅ Commander AVEC retrait → WhatsApp" data-en="✅ Order WITH fee → WhatsApp">✅ Commander AVEC retrait → WhatsApp</span></a>
+    </div>
+    <details class="frais-box"><summary><span data-fr="💰 Voir les frais de retrait au Togo - Yas et Flooz" data-en="💰 See withdrawal fees in Togo - Yas and Flooz">💰 Voir les frais de retrait au Togo - Yas et Flooz</span></summary>
+      <p style="text-align:center; color:#ff7a00; font-weight:bold; margin-top:14px;">Yas / Mixx by Yas</p>
+      <table><tr><th><span data-fr="Tu retires" data-en="You withdraw">Tu retires</span></th><th><span data-fr="Frais agent Yas" data-en="Yas agent fee">Frais agent Yas</span></th></tr><tr><td>Jusqu'à 500 F</td><td>50 F</td></tr><tr><td>Jusqu'à 5 000 F</td><td>100 F</td></tr><tr><td>Jusqu'à 20 000 F</td><td>300 F</td></tr><tr><td>Jusqu'à 50 000 F</td><td>600 F</td></tr><tr><td>Jusqu'à 100 000 F</td><td>1 000 F</td></tr></table>
+      <p style="text-align:center; color:#ff7a00; font-weight:bold; margin-top:18px;">Flooz (Moov)</p>
+      <table><tr><th><span data-fr="Tu retires" data-en="You withdraw">Tu retires</span></th><th><span data-fr="Frais agent Flooz" data-en="Flooz agent fee">Frais agent Flooz</span></th></tr><tr><td>Jusqu'à 500 F</td><td>50 F</td></tr><tr><td>Jusqu'à 1 000 F</td><td>75 F</td></tr><tr><td>Jusqu'à 5 000 F</td><td>100 F</td></tr><tr><td>Jusqu'à 15 000 F</td><td>280 F</td></tr><tr><td>Jusqu'à 20 000 F</td><td>320 F</td></tr><tr><td>Jusqu'à 50 000 F</td><td>600 F</td></tr><tr><td>Jusqu'à 100 000 F</td><td>1 000 F</td></tr></table>
+      <p class="note"><span data-fr="Exemple : tu reçois 50 000 F, tu paies 600 F chez l'agent pour retirer en cash, que ce soit Yas ou Flooz." data-en="Example: you receive 50,000 F, you pay 600 F to the agent to withdraw cash, whether Yas or Flooz.">Exemple : tu reçois 50 000 F, tu paies 600 F chez l'agent pour retirer en cash, que ce soit Yas ou Flooz.</span></p>
+    </details>
+    <a class="btn-call" href="tel:+233553487541"><span data-fr="📞 Appeler Fok" data-en="📞 Call Fok">📞 Appeler Fok</span></a>
+    <button type="button" class="btn-white" onclick="aller('merci')"><span data-fr="J'ai déjà envoyé ✅" data-en="I already sent ✅">J'ai déjà envoyé ✅</span></button>
+    <button type="button" class="btn-back" onclick="aller('accueil')"><span data-fr="⬅ Retour" data-en="⬅ Back">⬅ Retour</span></button>
+  </div>
+</div>
+<div id="page-tg-to-gh" style="display:none">
+  <div class="card">
+    <h2>🇹🇬 Togo -> Ghana 🇬🇭</h2>
+    <p style="text-align:center; color:#bbb;"><span data-fr="1 GHS = 54 F - Sans frais" data-en="1 GHS = 54 F - No fee">1 GHS = 54 F - Sans frais</span></p>
+    <label><span data-fr="Tu veux que la personne reçoive au Ghana (GHS) :" data-en="You want the person to receive in Ghana (GHS) :">Tu veux que la personne reçoive au Ghana (GHS) :</span></label>
+    <input type="number" id="ghsWant" value="1000" oninput="calcul2()">
+    <div class="quick"><button type="button" onclick="setGHSWant(500)">500</button><button type="button" onclick="setGHSWant(1000)">1000</button><button type="button" onclick="setGHSWant(2000)">2000</button><button type="button" onclick="setGHSWant(5000)">5000</button></div>
+    <div class="opt green">
+      <h3><span data-fr="Option 1 : SANS frais de retrait" data-en="Option 1: WITHOUT withdrawal fee">Option 1 : SANS frais de retrait</span></h3>
+      <div style="text-align:center"><span class="badge"><span data-fr="MOINS CHER POUR TOI" data-en="CHEAPER FOR YOU">MOINS CHER POUR TOI</span></span></div>
+      <div class="line"><span><span data-fr="Tu paies :" data-en="You pay:">Tu paies :</span></span><b id="paySansTG" style="color:#22c55e">54 000 F</b></div>
+      <div class="line"><span><span data-fr="La personne paie au retrait :" data-en="Person pays on withdrawal:">La personne paie au retrait :</span></span><b id="retraitSansTG">10 GHS</b></div>
+      <div class="line"><span><span data-fr="La personne aura en main :" data-en="Person will have in hand:">La personne aura en main :</span></span><b id="mainSansTG">990 GHS</b></div>
+      <a class="btn" id="wa2Sans" href="https://wa.me/233553487541"><span data-fr="✅ Commander SANS retrait → WhatsApp" data-en="✅ Order WITHOUT fee → WhatsApp">✅ Commander SANS retrait → WhatsApp</span></a>
+    </div>
+    <div class="opt hot">
+      <h3><span data-fr="Option 2 : AVEC frais de retrait inclus ⭐" data-en="Option 2: WITH withdrawal fee included ⭐">Option 2 : AVEC frais de retrait inclus ⭐</span></h3>
+      <div style="text-align:center"><span class="badge"><span data-fr="RECOMMANDÉ - ELLE NE PAIE RIEN" data-en="RECOMMENDED - THEY PAY NOTHING">RECOMMANDÉ - ELLE NE PAIE RIEN</span></span></div>
+      <div class="line"><span><span data-fr="Tu paies :" data-en="You pay:">Tu paies :</span></span><b id="payAvecTG" style="color:#ff7a00">54 540 F</b></div>
+      <div class="line"><span><span data-fr="La personne paie au retrait :" data-en="Person pays on withdrawal:">La personne paie au retrait :</span></span><b><span data-fr="0 GHS - Rien !" data-en="0 GHS - Nothing!">0 GHS - Rien !</span></b></div>
+      <div class="line"><span><span data-fr="La personne aura en main :" data-en="Person will have in hand:">La personne aura en main :</span></span><b id="mainAvecTG">1 000 GHS</b></div>
+      <a class="btn" id="wa2Avec" href="https://wa.me/233553487541"><span data-fr="✅ Commander AVEC retrait → WhatsApp" data-en="✅ Order WITH fee → WhatsApp">✅ Commander AVEC retrait → WhatsApp</span></a>
+    </div>
+    <details class="frais-box"><summary><span data-fr="💰 Voir les frais de retrait au Ghana - MTN MoMo" data-en="💰 See withdrawal fees in Ghana - MTN MoMo">💰 Voir les frais de retrait au Ghana - MTN MoMo</span></summary>
+      <table><tr><th><span data-fr="Tu retires" data-en="You withdraw">Tu retires</span></th><th><span data-fr="Frais agent MTN" data-en="MTN agent fee">Frais agent MTN</span></th></tr><tr><td>1 à 50 GHS</td><td>0.50 GHS</td></tr><tr><td>50 à 2 000 GHS</td><td><span data-fr="1% du montant" data-en="1% of amount">1% du montant</span></td></tr><tr><td><span data-fr="2 000 GHS et +" data-en="2,000 GHS and +">2 000 GHS et +</span></td><td><span data-fr="20 GHS fixe" data-en="20 GHS fixed">20 GHS fixe</span></td></tr></table>
+      <p class="note"><span data-fr="Exemples : 500 GHS = 5 GHS de retrait, 1 000 GHS = 10 GHS, 2 000 GHS = 20 GHS." data-en="Examples: 500 GHS = 5 GHS withdrawal, 1,000 GHS = 10 GHS, 2,000 GHS = 20 GHS.">Exemples : 500 GHS = 5 GHS de retrait, 1 000 GHS = 10 GHS, 2 000 GHS = 20 GHS.</span></p>
+    </details>
+    <a class="btn-call" href="tel:+233553487541"><span data-fr="📞 Appeler Fok" data-en="📞 Call Fok">📞 Appeler Fok</span></a>
+    <button type="button" class="btn-white" onclick="aller('merci')"><span data-fr="J'ai déjà envoyé ✅" data-en="I already sent ✅">J'ai déjà envoyé ✅</span></button>
+    <button type="button" class="btn-back" onclick="aller('accueil')"><span data-fr="⬅ Retour" data-en="⬅ Back">⬅ Retour</span></button>
+  </div>
+</div>
+<div id="page-merci" style="display:none">
+  <div class="card">
+    <div class="merci-emoji">😊🎉</div>
+    <h2><span data-fr="Merci beaucoup !" data-en="Thank you so much!">Merci beaucoup !</span></h2>
+    <p class="merci-text"><span data-fr="Merci pour ta confiance 😊" data-en="Thank you for your trust 😊">Merci pour ta confiance 😊</span><br><br><span data-fr="Ton argent arrive en" data-en="Your money arrives in">Ton argent arrive en</span> <b style="color:#ff7a00"><span data-fr="10 min à 1h max" data-en="10 min to 1h max">10 min à 1h max</span></b>.<br><span data-fr="On te confirme sur WhatsApp." data-en="We confirm on WhatsApp.">On te confirme sur WhatsApp.</span><br><br><span data-fr="Reviens la prochaine fois, on est toujours là pour toi ! ❤️" data-en="Come back next time, we are always here for you! ❤️">Reviens la prochaine fois, on est toujours là pour toi ! ❤️</span></p>
+    <button type="button" class="btn" onclick="aller('accueil')"><span data-fr="🏠 Retour à l'accueil" data-en="🏠 Back to home">🏠 Retour à l'accueil</span></button>
+    <button type="button" class="btn-white" onclick="partager()"><span data-fr="🔗 Partager à un ami" data-en="🔗 Share to a friend">🔗 Partager à un ami</span></button>
+  </div>
+</div>
+<div class="footer"><b>Fok Exchange - Ghana - Togo</b><br>WhatsApp : +233 55 348 75 41<br><span id="footerStatut">Ouvert tous les jours, 7h - 22h</span></div>
+<script>
+let currentLang = 'fr';
+function aller(page){
+  document.getElementById('page-accueil').style.display = page==='accueil' ? 'block' : 'none';
+  document.getElementById('page-gh-to-tg').style.display = page==='gh-to-tg' ? 'block' : 'none';
+  document.getElementById('page-tg-to-gh').style.display = page==='tg-to-gh' ? 'block' : 'none';
+  document.getElementById('page-merci').style.display = page==='merci' ? 'block' : 'none';
+  window.scrollTo(0,0);
+}
+function setLang(lang){
+  currentLang = lang;
+  document.getElementById('btnFR').classList.toggle('active', lang==='fr');
+  document.getElementById('btnEN').classList.toggle('active', lang==='en');
+  document.querySelectorAll('[data-fr]').forEach(function(el){
+    el.textContent = lang==='fr' ? el.getAttribute('data-fr') : el.getAttribute('data-en');
+  });
+  updateStatut();
+}
+function updateStatut(){
+  let h = new Date().getHours();
+  let ouvert = h >= 7 && h < 22;
+  let el = document.getElementById('statut');
+  if(ouvert){ el.className = 'statut ouvert'; el.innerText = currentLang==='fr' ? '🟢 Ouvert maintenant - On répond vite' : '🟢 Open now - We reply fast'; document.getElementById('footerStatut').innerText = currentLang==='fr' ? '🟢 Ouvert maintenant - 7h à 22h' : '🟢 Open now - 7am to 10pm'; }
+  else { el.className = 'statut ferme'; el.innerText = currentLang==='fr' ? '🔴 Fermé - On te répond à 7h' : '🔴 Closed - We reply at 7am'; document.getElementById('footerStatut').innerText = currentLang==='fr' ? '🔴 Fermé pour le moment - On ouvre à 7h' : '🔴 Closed for now - We open at 7am'; }
+}
+function setCFAWant(v){ document.getElementById('cfaWant').value = v; calcul(); }
+function setGHSWant(v){ document.getElementById('ghsWant').value = v; calcul2(); }
+function getFeeGHS(amount){ if(amount<=100) return 0; if(amount<=250) return 1; if(amount<=500) return 2; if(amount<=1000) return 3; if(amount<=2000) return 4; if(amount<=5000) return 5; return 6; }
+function getRetraitTogo(cfa){ if(cfa<=500) return 50; if(cfa<=1000) return 75; if(cfa<=5000) return 100; if(cfa<=15000) return 280; if(cfa<=20000) return 320; if(cfa<=50000) return 600; if(cfa<=100000) return 1000; return Math.ceil(cfa*0.01); }
+function getRetraitGhana(ghs){ if(ghs<=50) return 0.5; if(ghs<=2000) return Math.ceil(ghs*0.01); return 20; }
+function calcul(){
+  let cfaWant = parseFloat(document.getElementById('cfaWant').value) || 0;
+  let baseSans = Math.ceil(cfaWant / 45); let feeSans = getFeeGHS(baseSans); let totalSans = baseSans + feeSans;
+  let retrait = getRetraitTogo(cfaWant);
+  let baseAvec = Math.ceil((cfaWant + retrait) / 45); let feeAvec = getFeeGHS(baseAvec); let totalAvec = baseAvec + feeAvec;
+  document.getElementById('paySansGT').innerText = totalSans.toLocaleString('fr-FR') + ' GHS';
+  document.getElementById('retraitSansGT').innerText = retrait.toLocaleString('fr-FR') + ' F';
+  document.getElementById('mainSansGT').innerText = Math.max(0, cfaWant - retrait).toLocaleString('fr-FR') + ' F';
+  document.getElementById('payAvecGT').innerText = totalAvec.toLocaleString('fr-FR') + ' GHS';
+  document.getElementById('mainAvecGT').innerText = cfaWant.toLocaleString('fr-FR') + ' F';
+  let msgSans, msgAvec;
+  if(currentLang==='fr'){ msgSans = "Bonjour Fok Exchange, je veux envoyer Ghana vers Togo. La personne doit recevoir " + cfaWant + " F. Option SANS frais de retrait : Je paie " + totalSans + " GHS, la personne paiera " + retrait + " F elle-meme chez l'agent. C'est bon ?"; msgAvec = "Bonjour Fok Exchange, je veux envoyer Ghana vers Togo. La personne doit recevoir " + cfaWant + " F EN MAIN. Option AVEC frais de retrait inclus : Je paie " + totalAvec + " GHS, la personne ne paie rien. C'est bon ?"; }
+  else { msgSans = "Hello Fok Exchange, I want to send Ghana to Togo. Person should receive " + cfaWant + " F. Option WITHOUT withdrawal fee: I pay " + totalSans + " GHS, person will pay " + retrait + " F herself at agent. Is it ok?"; msgAvec = "Hello Fok Exchange, I want to send Ghana to Togo. Person should receive " + cfaWant + " F IN HAND. Option WITH withdrawal fee included: I pay " + totalAvec + " GHS, person pays nothing. Is it ok?"; }
+  document.getElementById('wa1Sans').href = "https://wa.me/233553487541?text=" + encodeURIComponent(msgSans);
+  document.getElementById('wa1Avec').href = "https://wa.me/233553487541?text=" + encodeURIComponent(msgAvec);
+}
+function calcul2(){
+  let ghsWant = parseFloat(document.getElementById('ghsWant').value) || 0;
+  let retrait = getRetraitGhana(ghsWant);
+  let totalSans = Math.ceil(ghsWant * 54);
+  let totalAvec = Math.ceil((ghsWant + retrait) * 54);
+  document.getElementById('paySansTG').innerText = totalSans.toLocaleString('fr-FR') + ' F';
+  document.getElementById('retraitSansTG').innerText = retrait.toLocaleString('fr-FR') + ' GHS';
+  document.getElementById('mainSansTG').innerText = (ghsWant - retrait).toLocaleString('fr-FR') + ' GHS';
+  document.getElementById('payAvecTG').innerText = totalAvec.toLocaleString('fr-FR') + ' F';
+  document.getElementById('mainAvecTG').innerText = ghsWant.toLocaleString('fr-FR') + ' GHS';
+  let msgSans, msgAvec;
+  if(currentLang==='fr'){ msgSans = "Bonjour Fok Exchange, je veux envoyer Togo vers Ghana. La personne doit recevoir " + ghsWant + " GHS. Option SANS frais de retrait : Je paie " + totalSans + " F, la personne paiera " + retrait + " GHS elle-meme chez l'agent MTN. C'est bon ?"; msgAvec = "Bonjour Fok Exchange, je veux envoyer Togo vers Ghana. La personne doit recevoir " + ghsWant + " GHS EN MAIN. Option AVEC frais de retrait inclus : Je paie " + totalAvec + " F, la personne ne paie rien. C'est bon ?"; }
+  else { msgSans = "Hello Fok Exchange, I want to send Togo to Ghana. Person should receive " + ghsWant + " GHS. Option WITHOUT withdrawal fee: I pay " + totalSans + " F, person will pay " + retrait + " GHS herself at MTN agent. Is it ok?"; msgAvec = "Hello Fok Exchange, I want to send Togo to Ghana. Person should receive " + ghsWant + " GHS IN HAND. Option WITH withdrawal fee included: I pay " + totalAvec + " F, person pays nothing. Is it ok?"; }
+  document.getElementById('wa2Sans').href = "https://wa.me/233553487541?text=" + encodeURIComponent(msgSans);
+  document.getElementById('wa2Avec').href = "https://wa.me/233553487541?text=" + encodeURIComponent(msgAvec);
+}
+function partager(){
+  let text = currentLang==='fr' ? "Fok Exchange - Ghana Togo Rapide ! Tu mets ce que tu veux recevoir, on te dit ce que tu dois payer. En 10 min à 1h max. Ghana -> Togo 1 GHS = 45 F, Togo -> Ghana 1 GHS = 54 F. NOUVEAU : avec ou sans frais de retrait ! FR / EN. WhatsApp : +233 55 348 75 41" : "Fok Exchange - Ghana Togo Fast! Enter what you want to receive, we tell you what to pay. In 10 min to 1h max. Ghana -> Togo 1 GHS = 45 F, Togo -> Ghana 1 GHS = 54 F. NEW: with or without withdrawal fee! FR / EN. WhatsApp: +233 55 348 75 41";
+  if(navigator.share){ navigator.share({title:'Fok Exchange', text:text, url: window.location.href}); } else { let url = "https://wa.me/?text=" + encodeURIComponent(text + " " + window.location.href); window.open(url, '_blank'); }
+}
+updateStatut(); calcul(); calcul2();
+</script>
+</body>
+</html>
