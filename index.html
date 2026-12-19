@@ -255,7 +255,7 @@ if(window.location.search.includes('admin=glofok7')){
 fetch('https://abacus.jasoncameron.dev/info/fok-exchange-2026/visitors').then(r=>r.json()).then(d=>{
 document.body.innerHTML='<div style="background:#000;color:#ff7a00;padding:40px;text-align:center;font-size:30px;font-family:Arial"><h1>FOK EXCHANGE - ADMIN</h1><p>Nombre de visiteurs :</p><h1 style="font-size:80px">'+d.value+'</h1></div>';});}
 </script>
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 <script>
   const supabase = window.supabase.createClient(
     "https://jmctetdwbsxrkxsjgqdu.supabase.co",
