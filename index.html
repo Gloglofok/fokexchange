@@ -255,5 +255,29 @@ if(window.location.search.includes('admin=fok123')){
 fetch('https://abacus.jasoncameron.dev/info/fok-exchange-2026/visitors').then(r=>r.json()).then(d=>{
 document.body.innerHTML='<div style="background:#000;color:#ff7a00;padding:40px;text-align:center;font-size:30px;font-family:Arial"><h1>FOK EXCHANGE - ADMIN</h1><p>Nombre de visiteurs :</p><h1 style="font-size:80px">'+d.value+'</h1></div>';});}
 </script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+  const supabase = window.supabase.createClient(
+    "https://jmctetdwbsxrkxsjgqdu.supabase.co",
+    "sb_publishable_TxEr4L-IkqrcRUMQgZjaqw_6t4SP6Cf"
+  );
+
+  async function saveVisitor() {
+    try {
+      let country = "Inconnu";
+      try {
+        const res = await fetch("https://ipapi.co/json/");
+        const data = await res.json();
+        if (data.country_name) country = data.country_name;
+      } catch(e) {}
+
+      await supabase.from("Visitors").insert([{ country: country }]);
+      console.log("Visiteur enregistré : " + country);
+    } catch(e) {
+      console.log("Erreur visiteur", e);
+    }
+  }
+  saveVisitor();
+</script>
 </body>
 </html>
