@@ -221,10 +221,11 @@ function setGHSWant(v){ document.getElementById('ghsWant').value = v; calcul2();
 function getRetraitTogo(cfa){ if(cfa<=500) return 50; if(cfa<=1000) return 75; if(cfa<=5000) return 100; if(cfa<=15000) return 280; if(cfa<=20000) return 320; if(cfa<=50000) return 600; if(cfa<=100000) return 1000; return Math.ceil(cfa*0.01); }
 function getRetraitGhana(ghs){ if(ghs<=50) return 0.5; if(ghs<=2000) return Math.ceil(ghs*0.01); return 20; }
 function calcul(){
+  
   let cfaWant = parseFloat(document.getElementById('cfaWant').value) || 0;
-  let baseSans = Math.ceil(cfaWant / 47); 
+  let totalSans = Math.ceil(cfaWant / 47);
   let retrait = getRetraitTogo(cfaWant);
-  let baseAvec = Math.ceil((cfaWant + retrait) / 47); 
+  let totalAvec = Math.ceil((cfaWant + retrait) / 47);
   document.getElementById('paySansGT').innerText = totalSans.toLocaleString('fr-FR') + ' GHS';
   document.getElementById('retraitSansGT').innerText = retrait.toLocaleString('fr-FR') + ' F';
   document.getElementById('mainSansGT').innerText = Math.max(0, cfaWant - retrait).toLocaleString('fr-FR') + ' F';
