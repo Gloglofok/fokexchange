@@ -81,11 +81,11 @@ h2{ color:#ff7a00 !important; margin-top:0; font-size:28px; text-align:center; }
     <div><span data-fr="TAUX DU JOUR" data-en="TODAY'S RATE">TAUX DU JOUR</span></div>
     <span>🇬🇭 Ghana -> Togo : 1 GHS = 47 F</span>
     <span>🇹🇬 Togo -> Ghana : 1 GHS = 54 F</span>
-    <p><span data-fr="Ghana -> Togo : Frais MTN à ajouter" data-en="Ghana -> Togo : MTN fee to add">Ghana -> Togo : Frais MTN à ajouter</span><br><span data-fr="Togo -> Ghana : Sans frais" data-en="Togo -> Ghana : No fee">Togo -> Ghana : Sans frais</span><br><br><b style="color:#ff7a00"><span data-fr="NOUVEAU : Tu choisis avec ou sans frais de retrait !" data-en="NEW: You choose with or without withdrawal fee!">NOUVEAU : Tu choisis avec ou sans frais de retrait !</span></b><br><span data-fr="La personne peut recevoir tout en main, sans rien payer chez l'agent." data-en="The person can receive everything in hand, paying nothing to the agent.">La personne peut recevoir tout en main, sans rien payer chez l'agent.</span></p>
+    <span> data-fr="NOUVEAU : Tu choisis avec ou sans frais de retrait !" data-en="NEW: You choose with or without withdrawal fee!">NOUVEAU : Tu choisis avec ou sans frais de retrait !</span></b><br><span data-fr="La personne peut recevoir tout en main, sans rien payer chez l'agent." data-en="The person can receive everything in hand, paying nothing to the agent.">La personne peut recevoir tout en main, sans rien payer chez l'agent.</span></p>
   </div>
   <div class="card" style="text-align:center">
     <h2><span data-fr="👋 Bienvenue 😊" data-en="👋 Welcome 😊">👋 Bienvenue 😊</span></h2>
-    <p style="font-size:22px;"><span data-fr="Que veux-tu faire aujourd'hui ?" data-en="What do you want to do today?">Que veux-tu faire aujourd'hui ?</span></p>
+    <p style="font-size:22px;"><span data-fr="Que veux-tu faire?" data-en="What do you want to do?">Que veux-tu faire?</span></p>
     <button type="button" class="btn big-choice" onclick="aller('gh-to-tg')"><span data-fr="🇹🇬 Je veux envoyer vers le TOGO" data-en="🇹🇬 I want to send to TOGO">🇹🇬 Je veux envoyer vers le TOGO</span></button>
     <button type="button" class="btn big-choice" onclick="aller('tg-to-gh')"><span data-fr="🇬🇭 Je veux envoyer vers le GHANA" data-en="🇬🇭 I want to send to GHANA">🇬🇭 Je veux envoyer vers le GHANA</span></button>
     <p style="color:#bbb; font-size:19px;"><span data-fr="Tu mets ce que tu veux que la personne reçoive, on te dit ce que tu dois payer. C'est fini en 10 min à 1h max." data-en="Enter what you want the person to receive, we tell you what to pay. Done in 10 min to 1h max.">Tu mets ce que tu veux que la personne reçoive, on te dit ce que tu dois payer. C'est fini en 10 min à 1h max.</span></p>
@@ -217,14 +217,14 @@ function updateStatut(){
 }
 function setCFAWant(v){ document.getElementById('cfaWant').value = v; calcul(); }
 function setGHSWant(v){ document.getElementById('ghsWant').value = v; calcul2(); }
-function getFeeGHS(amount){ if(amount<=100) return 0; if(amount<=250) return 1; if(amount<=500) return 2; if(amount<=1000) return 3; if(amount<=2000) return 4; if(amount<=5000) return 5; return 6; }
+
 function getRetraitTogo(cfa){ if(cfa<=500) return 50; if(cfa<=1000) return 75; if(cfa<=5000) return 100; if(cfa<=15000) return 280; if(cfa<=20000) return 320; if(cfa<=50000) return 600; if(cfa<=100000) return 1000; return Math.ceil(cfa*0.01); }
 function getRetraitGhana(ghs){ if(ghs<=50) return 0.5; if(ghs<=2000) return Math.ceil(ghs*0.01); return 20; }
 function calcul(){
   let cfaWant = parseFloat(document.getElementById('cfaWant').value) || 0;
-  let baseSans = Math.ceil(cfaWant / 47); let feeSans = getFeeGHS(baseSans); let totalSans = baseSans + feeSans;
+  let baseSans = Math.ceil(cfaWant / 47); 
   let retrait = getRetraitTogo(cfaWant);
-  let baseAvec = Math.ceil((cfaWant + retrait) / 47); let feeAvec = getFeeGHS(baseAvec); let totalAvec = baseAvec + feeAvec;
+  let baseAvec = Math.ceil((cfaWant + retrait) / 47); 
   document.getElementById('paySansGT').innerText = totalSans.toLocaleString('fr-FR') + ' GHS';
   document.getElementById('retraitSansGT').innerText = retrait.toLocaleString('fr-FR') + ' F';
   document.getElementById('mainSansGT').innerText = Math.max(0, cfaWant - retrait).toLocaleString('fr-FR') + ' F';
