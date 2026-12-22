@@ -80,7 +80,7 @@ h2{ color:#ff7a00 !important; margin-top:0; font-size:28px; text-align:center; }
   <div class="card taux">
     <div><span data-fr="TAUX DU JOUR" data-en="TODAY'S RATE">TAUX DU JOUR</span></div>
     <span>🇬🇭 Ghana -> Togo : 1 GHS = 47 F</span>
-    <span>🇹🇬 Togo -> Ghana : 1 GHS = 54 F</span>
+    <span>🇹🇬 Togo -> Ghana : 1 GHS = 51.5 F</span>
    <p style="color:#ff7a00; font-weight:bold;">NOUVEAU : Tu choisis avec ou sans frais de retrait !<br><span style="color:#bbb; font-weight:normal;">La personne peut recevoir tout en main, sans rien payer chez l'agent.</span></p>
   </div>
   <div class="card" style="text-align:center">
@@ -151,7 +151,7 @@ h2{ color:#ff7a00 !important; margin-top:0; font-size:28px; text-align:center; }
 <div id="page-tg-to-gh" style="display:none">
   <div class="card">
     <h2>🇹🇬 Togo -> Ghana 🇬🇭</h2>
-    <p style="text-align:center; color:#bbb;"><span data-fr="1 GHS = 54 F - Sans frais" data-en="1 GHS = 54 F - No fee">1 GHS = 54 F - Sans frais</span></p>
+    <p style="text-align:center; color:#bbb;"><span data-fr="1 GHS = 51.5 F - Sans frais" data-en="1 GHS = 51.5 F - No fee">1 GHS = 51.5 F - Sans frais</span></p>
     <label><span data-fr="Tu veux que la personne reçoive au Ghana (GHS) :" data-en="You want the person to receive in Ghana (GHS) :">Tu veux que la personne reçoive au Ghana (GHS) :</span></label>
     <input type="number" id="ghsWant" value="1000" oninput="calcul2()">
     <div class="quick"><button type="button" onclick="setGHSWant(500)">500</button><button type="button" onclick="setGHSWant(1000)">1000</button><button type="button" onclick="setGHSWant(2000)">2000</button><button type="button" onclick="setGHSWant(5000)">5000</button></div>
@@ -240,8 +240,8 @@ function calcul(){
 function calcul2(){
   let ghsWant = parseFloat(document.getElementById('ghsWant').value) || 0;
   let retrait = getRetraitGhana(ghsWant);
-  let totalSans = Math.ceil(ghsWant * 54);
-  let totalAvec = Math.ceil((ghsWant + retrait) * 54);
+  let totalSans = Math.ceil(ghsWant * 51.5);
+  let totalAvec = Math.ceil((ghsWant + retrait) * 51.5);
   document.getElementById('paySansTG').innerText = totalSans.toLocaleString('fr-FR') + ' F';
   document.getElementById('retraitSansTG').innerText = retrait.toLocaleString('fr-FR') + ' GHS';
   document.getElementById('mainSansTG').innerText = (ghsWant - retrait).toLocaleString('fr-FR') + ' GHS';
